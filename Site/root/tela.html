@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar - Spotify</title>
+  <link rel="shortcut icon" href="imagens/favicon.png" type="image/x-icon">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/estilo.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+  <style>
+    body {
+      background: #080808;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Círculos decorativos do fundo */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      border: 40px solid rgba(255, 255, 255, .03);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 420px;
+      height: 420px;
+      top: -260px;
+      left: 18%;
+    }
+
+    body::after {
+      width: 480px;
+      height: 480px;
+      bottom: -300px;
+      right: 6%;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-card {
+      max-width: 352px;
+      background: #121212;
+      border: 1px solid #2a2a2a;
+      border-radius: 18px;
+      padding: 2rem 1.9rem 1.5rem;
+    }
+
+    .login-card h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .subtitulo {
+      color: #a7a7a7;
+      font-size: .75rem;
+    }
+
+    .login-card .form-label {
+      font-size: .7rem;
+      font-weight: 700;
+      margin-bottom: .45rem;
+    }
+
+    /* Campos com ícone */
+    .campo {
+      position: relative;
+    }
+
+    .campo > i.icone {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #8a8a8a;
+      font-size: .9rem;
+      pointer-events: none;
+    }
+
+    .login-card .form-control {
+      background: #181818;
+      color: #fff;
+      border: 1px solid #2f2f2f;
+      border-radius: 8px;
+      height: 44px;
+      font-size: .75rem;
+      padding-left: 40px;
+    }
+
+    .login-card .form-control:focus {
+      background: #181818;
+      border-color: #fff;
+      box-shadow: none;
+    }
+
+    .login-card .form-control::placeholder {
+      color: #6f6f6f;
+    }
+
+    .btn-olho {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: 0;
+      color: #8a8a8a;
+      padding: 4px 6px;
+    }
+
+    .btn-olho:hover {
+      color: #fff;
+    }
+
+    /* Lembrar de mim / esqueci a senha */
+    .opcoes {
+      font-size: .7rem;
+      color: #a7a7a7;
+    }
+
+    .opcoes .form-check-input {
+      background-color: #fff;
+      border-color: #fff;
+      width: 1.05em;
+      height: 1.05em;
+      cursor: pointer;
+    }
+
+    .opcoes .form-check-input:checked {
+      background-color: #fff;
+      border-color: #fff;
+      --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+    }
+
+    .opcoes .form-check-input:focus {
+      box-shadow: none;
+    }
+
+    .opcoes a {
+      color: #a7a7a7;
+      text-decoration: none;
+    }
+
+    .opcoes a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .btn-entrar {
+      background: #fff;
+      color: #000;
+      font-weight: 700;
+      font-size: .75rem;
+      border: 0;
+      border-radius: 500px;
+      height: 38px;
+      transition: transform .15s, background .15s;
+    }
+
+    .btn-entrar:hover {
+      background: #f0f0f0;
+      color: #000;
+      transform: scale(1.02);
+    }
+
+    /* Divisor "ou" */
+    .divisor {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #6f6f6f;
+      font-size: .65rem;
+    }
+
+    .divisor::before,
+    .divisor::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: #2f2f2f;
+    }
+
+    .btn-social {
+      position: relative;
+      background: transparent;
+      color: #fff;
+      border: 1px solid #3a3a3a;
+      border-radius: 500px;
+      height: 36px;
+      font-size: .7rem;
+      font-weight: 700;
+      transition: border-color .15s, background .15s;
+    }
+
+    .btn-social:hover {
+      border-color: #fff;
+      background: #1a1a1a;
+      color: #fff;
+    }
+
+    .btn-social i {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: .9rem;
+    }
+
+    .cadastro {
+      font-size: .7rem;
+      color: #a7a7a7;
+    }
+
+    .cadastro a {
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .cadastro a:hover {
+      text-decoration: underline;
+    }
+
+    .rodape {
+      border-top: 1px solid #2a2a2a;
+      font-size: .6rem;
+    }
+
+    .rodape a {
+      color: #6f6f6f;
+      text-decoration: none;
+    }
+
+    .rodape a:hover {
+      color: #fff;
+    }
+
+    #mensagem {
+      font-size: .8rem;
+      min-height: 1.2rem;
+    }
+  </style>
+</head>
+
+<body class="text-white">
+
+  <main class="container d-flex flex-column align-items-center justify-content-center min-vh-100 py-4">
+
+    <div class="login-card w-100">
+
+      <!-- Logo -->
+      <div class="text-center mb-4">
+        <a href="index.html">
+          <img src="imagens/spotify.svg" width="110" alt="Spotify - voltar para a página inicial">
+        </a>
+      </div>
+
+      <h1 class="text-center mb-1">Bem-vindo de volta</h1>
+      <p class="subtitulo text-center mb-4">Entre na sua conta para continuar.</p>
+
+      <!-- Formulário -->
+      <form id="formLogin">
+        <div class="mb-3">
+          <label for="usuario" class="form-label">E-mail ou nome de usuário</label>
+          <div class="campo">
+            <i class="bi bi-envelope icone"></i>
+            <input type="text" class="form-control" id="usuario" placeholder="Digite seu e-mail ou nome de usuário">
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="senha" class="form-label">Senha</label>
+          <div class="campo">
+            <i class="bi bi-lock icone"></i>
+            <input type="password" class="form-control" id="senha" placeholder="Digite sua senha">
+            <button type="button" class="btn-olho" id="alternarSenha" aria-label="Mostrar ou ocultar senha">
+              <i class="bi bi-eye-slash"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="opcoes d-flex justify-content-between align-items-center mb-4">
+          <div class="form-check mb-0">
+            <input class="form-check-input" type="checkbox" id="lembrar" checked>
+            <label class="form-check-label" for="lembrar">Lembrar de mim</label>
+          </div>
+          <a href="#">Esqueci minha senha</a>
+        </div>
+
+        <div class="d-grid mb-2">
+          <button type="submit" class="btn btn-entrar">Entrar</button>
+        </div>
+
+        <div id="mensagem" class="text-center fw-bold" role="status"></div>
+      </form>
+
+      <div class="divisor my-3">ou</div>
+
+      <div class="d-grid gap-2 mb-4">
+        <button type="button" class="btn btn-social">
+          <i class="bi bi-google"></i> Continuar com Google
+        </button>
+        <button type="button" class="btn btn-social">
+          <i class="bi bi-apple"></i> Continuar com Apple
+        </button>
+      </div>
+
+      <p class="cadastro text-center mb-3">Ainda não tem uma conta? <a href="cadastro.html">Cadastre-se</a></p>
+
+      <div class="rodape d-flex justify-content-center gap-4 pt-3">
+        <a href="#">Política de Privacidade</a>
+        <a href="#">Termos de Uso</a>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Mostrar / ocultar senha
+    document.getElementById("alternarSenha").addEventListener("click", function () {
+      let campo = document.getElementById("senha");
+      let icone = this.querySelector("i");
+      let oculta = campo.type === "password";
+
+      campo.type = oculta ? "text" : "password";
+      icone.className = oculta ? "bi bi-eye" : "bi bi-eye-slash";
+    });
+
+  </script>
+  <script type="module" src="login.js"></script>
+</body>
+
+</html>

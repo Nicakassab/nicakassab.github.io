@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscrever-se - Spotify</title>
+  <link rel="shortcut icon" href="imagens/favicon.png" type="image/x-icon">
+  <link href="css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/estilo.css" rel="stylesheet">
+  <style>
+    body { background: #080808; }
+
+    .cadastro-card {
+      max-width: 352px;
+      background: #121212;
+      border: 1px solid #2a2a2a;
+      border-radius: 18px;
+      padding: 2rem 1.9rem 1.5rem;
+    }
+
+    .cadastro-card h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
+
+    .subtitulo { color: #a7a7a7; font-size: .75rem; }
+
+    .cadastro-card .form-label {
+      font-size: .7rem;
+      font-weight: 700;
+      margin-bottom: .45rem;
+    }
+
+    .cadastro-card .form-control {
+      background: #181818;
+      color: #fff;
+      border: 1px solid #2f2f2f;
+      border-radius: 8px;
+      height: 44px;
+      font-size: .75rem;
+    }
+
+    .cadastro-card .form-control:focus {
+      background: #181818;
+      border-color: #fff;
+      box-shadow: none;
+    }
+
+    .btn-cadastrar {
+      background: #fff;
+      color: #000;
+      font-weight: 700;
+      font-size: .75rem;
+      border: 0;
+      border-radius: 500px;
+      height: 38px;
+    }
+
+    .btn-cadastrar:hover { background: #f0f0f0; color: #000; }
+
+    #aviso { font-size: .8rem; min-height: 1.2rem; }
+
+    .ja-tem { font-size: .7rem; color: #a7a7a7; }
+    .ja-tem a { color: #fff; font-weight: 700; text-decoration: none; }
+    .ja-tem a:hover { text-decoration: underline; }
+  </style>
+</head>
+
+<body class="text-white">
+
+  <main class="container d-flex flex-column align-items-center justify-content-center min-vh-100 py-4">
+    <div class="cadastro-card w-100">
+
+      <div class="text-center mb-4">
+        <a href="index.html">
+          <img src="imagens/spotify.svg" width="110" alt="Spotify - voltar para a página inicial">
+        </a>
+      </div>
+
+      <h1 class="text-center mb-1">Crie sua conta</h1>
+      <p class="subtitulo text-center mb-4">Inscreva-se para ouvir o que você ama.</p>
+
+      <form id="formulario">
+        <div class="mb-3">
+          <label for="nome" class="form-label">Nome</label>
+          <input type="text" id="nome" class="form-control" placeholder="Digite seu nome" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">E-mail</label>
+          <input type="email" id="email" class="form-control" placeholder="Digite seu e-mail" required>
+        </div>
+
+        <div class="d-grid mb-2">
+          <button type="submit" class="btn btn-cadastrar">Cadastrar</button>
+        </div>
+
+        <div id="aviso" class="text-center fw-bold" role="status"></div>
+      </form>
+
+      <p class="ja-tem text-center mt-3 mb-0">
+        Já tem uma conta? <a href="tela.html">Entrar</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>
